@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>InfraMap · Pitch · Estilos de fundo</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0}
+  body{background:#e9eaec;font-family:Inter,system-ui,sans-serif;color:#171a20;padding:40px 48px 80px}
+  h1{font:600 28px Inter;margin-bottom:6px}
+  .lead{font:400 16px/1.5 Inter;color:#555b63;margin-bottom:36px;max-width:900px}
+  section.opt{margin-bottom:56px}
+  section.opt h2{font:600 22px Inter;margin-bottom:4px}
+  section.opt p.d{font:400 15px Inter;color:#555b63;margin-bottom:16px}
+  .row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .frame{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+  .frame>.s{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+  /* ---------- shared slide layout (1920 x 1080) ---------- */
+  .s{font-family:Inter,sans-serif;overflow:hidden}
+  .bar{position:absolute;left:120px;right:120px;top:64px;display:flex;justify-content:space-between;align-items:center;font:500 22px 'IBM Plex Mono',monospace;letter-spacing:.04em}
+  .bar .sb{height:40px;border-radius:3px;padding:5px 9px;background:#fff}
+  .lbl{position:absolute;left:120px;top:250px;font:500 24px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase}
+  .h{position:absolute;left:120px;top:300px;max-width:1300px;font:500 84px/1.08 Inter;letter-spacing:-.025em}
+  .sub{position:absolute;left:120px;top:520px;max-width:1100px;font:400 32px/1.45 Inter}
+  .rule{position:absolute;left:120px;top:228px;width:72px;height:3px}
+  .trio{position:absolute;left:120px;right:120px;bottom:150px;display:grid;grid-template-columns:repeat(3,1fr)}
+  .trio div{padding:0 40px;border-left:1px solid}
+  .trio div:first-child{padding-left:0;border-left:0}
+  .trio b{display:block;font:300 128px/1 Inter;letter-spacing:-.035em}
+  .trio b small{font-size:54px;margin-left:6px}
+  .trio span{display:block;margin-top:20px;font:400 26px/1.4 Inter}
+  .src{position:absolute;left:120px;bottom:64px;font:400 18px Inter}
+  .steps{position:absolute;left:120px;right:120px;bottom:150px;display:grid;grid-template-columns:repeat(4,1fr);gap:40px}
+  .steps div{padding-top:28px;border-top:2px solid}
+  .steps .n{display:block;font:500 22px 'IBM Plex Mono',monospace;margin-bottom:18px}
+  .steps b{display:block;font:500 44px Inter;letter-spacing:-.01em}
+  .steps span{display:block;margin-top:12px;font:400 26px/1.4 Inter}
+  .cover .h{top:380px;font-size:220px;letter-spacing:-.045em;font-weight:500}
+  .cover .sub{top:650px;font-size:40px;max-width:1300px}
+  .cover .foot{position:absolute;left:120px;right:120px;bottom:80px;display:flex;justify-content:space-between;align-items:center;font:400 24px Inter}
+  .cover .foot .logos{display:flex;gap:40px;align-items:center}
+  .cover .foot .logos .w{background:#fff;border-radius:4px;padding:10px 16px}
+  .cover .foot .logos .w img{height:44px;display:block}
+  .cover .foot .logos .int{height:42px}
+
+  /* ---------- 1. dark ---------- */
+  .dark{background:radial-gradient(120% 90% at 85% 0%,#1a2533 0%,#10151c 45%,#0c0f13 100%);color:#f4f6f8}
+  .dark::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:120px 120px;-webkit-mask-image:radial-gradient(80% 80% at 80% 20%,#000,transparent)}
+  .dark .bar{color:#8b939c}.dark .bar b{color:#f4f6f8}
+  .dark .lbl{color:#6f9cff}.dark .rule{background:#3e6ae1}
+  .dark .sub,.dark .trio span,.dark .steps span{color:#aab2bb}
+  .dark .trio div{border-color:rgba(255,255,255,.14)}
+  .dark .steps div{border-color:rgba(255,255,255,.16)}.dark .steps div:last-child{border-color:#3e6ae1}
+  .dark .steps .n{color:#6f9cff}.dark .src{color:#6b737c}
+  .dark.cover .foot{color:#8b939c}
+  .dark .int{filter:none}
+
+  /* ---------- 2. light ---------- */
+  .light{background:#fafaf7;color:#171a20}
+  .light .bar{color:#7a8088;border-bottom:1px solid #dcdcd6;padding-bottom:22px}.light .bar b{color:#171a20}
+  .light .lbl{color:#1f4fa0}.light .rule{background:#1f4fa0}
+  .light .sub,.light .trio span,.light .steps span{color:#5a6068}
+  .light .trio div{border-color:#d6d6cf}
+  .light .trio b{color:#1f4fa0}
+  .light .steps div{border-color:#171a20}.light .steps div:last-child{border-color:#1f4fa0}
+  .light .steps .n{color:#1f4fa0}.light .src{color:#8a9098}
+  .light.cover::after{content:'';position:absolute;right:0;top:0;bottom:0;width:34%;background:linear-gradient(160deg,#1f4fa0,#0e2c63)}
+  .light.cover .foot{color:#5a6068;right:auto;width:1040px}
+  .light.cover .h,.light.cover .sub{max-width:1060px}
+  .light.cover .bar{right:740px}
+  .light .int{filter:invert(1) brightness(.2)}
+  .light .bar .sb{background:transparent;padding:0}
+
+  /* ---------- 3. navy ---------- */
+  .navy{background:radial-gradient(110% 100% at 50% 0%,#0f2f57 0%,#0a2342 55%,#071a33 100%);color:#fff}
+  .navy .bar{color:#8fa8c8}.navy .bar b{color:#fff}
+  .navy .lbl{color:#7fb6ff}.navy .rule{background:#7fb6ff}
+  .navy .sub,.navy .trio span,.navy .steps span{color:#b9c9de}
+  .navy .trio div{border-color:rgba(255,255,255,.18)}
+  .navy .steps div{border-color:rgba(255,255,255,.22)}.navy .steps div:last-child{border-color:#7fb6ff}
+  .navy .steps .n{color:#7fb6ff}.navy .src{color:#7f97b6}
+  .navy.cover .foot{color:#8fa8c8}
+</style>
+</head>
+<body>
+<h1>InfraMap · três estilos de fundo para o pitch</h1>
+<p class="lead">Os mesmos três slides (capa, contexto e solução) em cada estilo. Em todos, o pátio 3D sai do fundo, os títulos passam a ficar alinhados à esquerda e o kit 3D continua no slide do dispositivo, com o fundo de estúdio na mesma cor do estilo escolhido.</p>
+<div id="opts"></div>
+<script>
+const opts = [
+  ['dark', '1. Escuro sóbrio', 'Grafite com um brilho azul no canto e uma grade bem apagada. Clima de lançamento de produto.'],
+  ['light', '2. Claro corporativo', 'Off-white com azul como única cor forte, linhas finas e uma faixa azul na capa. Clima de relatório para investidores.'],
+  ['navy', '3. Azul institucional', 'Azul-marinho profundo com detalhes em azul-claro. Mais próximo das cores da Santos Brasil.']
+];
+const bar = (sec, n) => `<div class="bar"><div><b>InfraMap</b> · Sprint Review 5</div><div>${sec}</div><div>${n} / 11 &nbsp;<img class="sb" src="img/santos-brasil.png" alt="Santos Brasil" style="vertical-align:middle"></div></div>`;
+const slides = (k) => [
+  `<div class="s ${k} cover">${bar('', '01')}
+     <div class="rule" style="top:340px"></div>
+     <div class="h">InfraMap</div>
+     <div class="sub">Os veículos que já circulam pelo pátio viram inspetores do pavimento.</div>
+     <div class="foot"><span>Grupo Infra · Inteli · Santos Brasil</span><span class="logos"><span class="w"><img src="img/santos-brasil.png" alt="Santos Brasil"></span><img class="int" src="img/inteli-branco.png" alt="Inteli"></span></div></div>`,
+  `<div class="s ${k}">${bar('Contexto', '02')}
+     <div class="rule"></div><div class="lbl">Contexto</div>
+     <div class="h">O maior terminal de contêineres da América do Sul.</div>
+     <div class="sub" style="top:500px">E um pátio que não para.</div>
+     <div class="trio"><div><b>2,9<small>mi</small></b><span>TEUs por ano de capacidade</span></div><div><b>90<small>t</small></b><span>por equipamento, empilhadeiras, pórticos e caminhões</span></div><div><b>41,5<small>%</small></b><span>dos contêineres do Porto de Santos no 4T24</span></div></div>
+     <div class="src">Fontes: Santos Brasil, Release de resultados 4T24 (2025). Villarroel, CNN Brasil (2026). TAPI da Santos Brasil.</div></div>`,
+  `<div class="s ${k}">${bar('Solução', '04')}
+     <div class="rule"></div><div class="lbl">Solução</div>
+     <div class="h">O pátio inteiro, medido a cada passagem.</div>
+     <div class="sub" style="top:500px">Da ronda periódica à medição contínua. Sem sensor no chão: o kit vai no veículo.</div>
+     <div class="steps"><div><span class="n">01</span><b>Mede</b><span>laser e sensor de movimento</span></div><div><span class="n">02</span><b>Envia</b><span>Wi-Fi e MQTT</span></div><div><span class="n">03</span><b>Prioriza</b><span>criticidade por área de 10 x 10 m</span></div><div><span class="n">04</span><b>Avisa</b><span>mapa, alerta e pedido de reparo</span></div></div></div>`
+];
+document.getElementById('opts').innerHTML = opts.map(([k, t, d]) => `<section class="opt"><h2>${t}</h2><p class="d">${d}</p><div class="row">${slides(k).map((s) => `<div class="frame">${s}</div>`).join('')}</div></section>`).join('');
+const fit = () => document.querySelectorAll('.frame').forEach((f) => { f.firstElementChild.style.transform = `scale(${f.clientWidth / 1920})`; });
+addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>

@@ -1,0 +1,324 @@
+
+/* ===========================================
+   PITCH LAYER: product-launch style (Tesla-inspired stark minimal,
+   from the Design Guidelines library) over the Sprint 3 3D yard.
+   Structure from tesla (centered axis, one message per screen,
+   spec trios, one blue action). Background engine from Sprint 3.
+   =========================================== */
+:root{
+  --t-carbon:#171A20; --t-white:#FFFFFF; --t-soft:#C9CCD1; --t-mute:#9EA3AA;
+  --t-blue:#3E6AE1; --t-blue-hover:#3457B1;
+  --t-font:'Inter','IBM Plex Sans',sans-serif;
+  --t-ease:cubic-bezier(.5,0,0,.75);
+}
+.p{font-family:var(--t-font);color:var(--t-white)}
+/* scrims instead of cards: top and bottom fades keep text legible over the yard */
+.slide.p::before{background:linear-gradient(180deg,rgba(7,11,15,.95) 0%,rgba(7,11,15,.8) 24%,rgba(7,11,15,.25) 48%,rgba(7,11,15,.35) 60%,rgba(7,11,15,.92) 84%,rgba(7,11,15,.97) 100%)}
+.p .hd,.p .trio,.p .row,.p .pipe2{text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.p.dim::before{background:rgba(10,15,20,.62)}
+.p .hd{position:absolute;left:0;right:0;top:130px;text-align:center}
+.p .hd h2{margin:0 auto;max-width:1500px;font:450 76px/1.14 var(--t-font);letter-spacing:-.02em}
+.p .hd p{margin:22px auto 0;max-width:1100px;font:400 32px/1.4 var(--t-font);color:var(--t-soft)}
+/* spec trio: big light numerals, small captions */
+.trio{position:absolute;left:240px;right:240px;bottom:130px;display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.trio b{display:block;font:300 120px/1 var(--t-font);letter-spacing:-.03em}
+.trio b small{font-size:52px;font-weight:300;margin-left:6px}
+.trio span{display:block;margin-top:16px;font:400 26px/1.35 var(--t-font);color:var(--t-soft)}
+.p .src{position:absolute;left:0;right:0;bottom:44px;text-align:center;font:400 18px var(--t-font);color:var(--t-mute)}
+.p.hero .cap{position:absolute;left:0;right:0;bottom:70px;text-align:center;font:400 24px var(--t-font);letter-spacing:.02em;color:var(--t-mute)}
+/* quiet row of steps or items */
+.row{position:absolute;left:200px;right:200px;bottom:120px;display:grid;gap:56px;text-align:center}
+.row.c3{grid-template-columns:repeat(3,1fr)}.row.c4{grid-template-columns:repeat(4,1fr)}
+.row b{display:block;font:500 40px/1.15 var(--t-font)}
+.row b i{font-style:normal;color:var(--t-blue)}
+.row span{display:block;margin-top:14px;font:400 25px/1.4 var(--t-font);color:var(--t-soft)}
+.row .n{display:block;margin-bottom:12px;font:400 22px var(--t-font);color:var(--t-mute)}
+/* cover */
+.p.hero .hd{top:190px}
+.p.hero h1{margin:0;font:450 210px/1 var(--t-font);letter-spacing:-.04em}
+.p.hero .hd p{font-size:38px;max-width:1500px}
+.p.hero .sbl{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);height:54px;opacity:.95}
+/* pipeline line on the connectivity slide */
+.pipe2{position:absolute;left:200px;right:200px;bottom:150px;display:flex;align-items:center;text-align:center}
+.pipe2 div{flex:none;width:250px}
+.pipe2 div b{display:block;font:500 38px var(--t-font)}
+.pipe2 div span{display:block;margin-top:10px;font:400 23px var(--t-font);color:var(--t-soft)}
+.pipe2 i{flex:1;height:2px;margin:0 6px 40px;background:repeating-linear-gradient(90deg,#fff 0 12px,transparent 12px 22px);background-size:22px 2px}
+.slide.visible .pipe2 i{animation:t-flow .9s linear infinite}
+@keyframes t-flow{to{background-position:22px 0}}
+.pipe2 .end b{color:var(--t-blue)}
+.back2{position:absolute;left:0;right:0;bottom:70px;text-align:center;font:400 24px var(--t-font);color:var(--t-soft)}
+/* device slide keeps the Sprint 3 bench; only the heading is restyled */
+.bench-slide.p .hd{top:120px}
+/* thanks */
+.p.end .hd{top:120px}
+.p.end .team{position:absolute;left:200px;right:200px;top:440px;display:grid;grid-template-columns:repeat(8,1fr);gap:18px;text-align:center}
+.p.end .team img{width:150px;height:150px;border-radius:50%;object-fit:cover;object-position:50% 20%;max-width:none;max-height:none}
+.p.end .team p{margin:14px 0 0;font:500 22px/1.2 var(--t-font)}
+.slide.p.end::before{background:rgba(7,11,15,.84)}
+.p.end .logos2{position:absolute;left:0;right:0;bottom:150px;display:flex;justify-content:center;align-items:center;gap:56px}
+.p.end .logos2 .sbw{background:#fff;border-radius:4px;padding:10px 18px}
+.p.end .logos2 .sbw img{height:52px;display:block}
+.p.end .logos2 .int{height:48px}
+.chrome .sb-mini{height:34px;margin-left:24px;vertical-align:middle;background:#fff;border-radius:3px;padding:4px 8px}
+/* photo or screenshot on the left, stacked items on the right */
+.split{position:absolute;left:180px;right:180px;top:330px;display:grid;grid-template-columns:960px 1fr;gap:80px;align-items:center}
+.split .shot{width:960px;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.6);display:block;max-width:none;max-height:none}
+.split .shot.photo{height:540px;object-fit:cover}
+.split .shot:not(.photo){width:864px;justify-self:end}
+.split .items>div{padding:22px 0;border-top:1px solid rgba(255,255,255,.18)}
+.split .items>div:first-child{border-top:none}
+.split .items b{display:block;font:500 36px/1.2 var(--t-font)}
+.split .items b i{font-style:normal;color:var(--t-blue)}
+.split .items span{display:block;margin-top:8px;font:400 24px/1.4 var(--t-font);color:var(--t-soft)}
+.slide.p.solid::before{background:rgba(7,11,15,.86)}
+/* two columns of lists: what to improve now and what comes next */
+.cols2{position:absolute;left:240px;right:240px;top:360px;display:grid;grid-template-columns:1fr 1fr;gap:120px}
+.cols2 h3{margin:0 0 10px;font:500 26px var(--t-font);letter-spacing:.08em;text-transform:uppercase;color:var(--t-mute)}
+.cols2 h3.go{color:var(--t-blue)}
+.cols2 div>p{margin:0;padding:22px 0;border-top:1px solid rgba(255,255,255,.18)}
+.cols2 b{display:block;font:500 34px/1.2 var(--t-font)}
+.cols2 span{display:block;margin-top:8px;font:400 24px/1.4 var(--t-font);color:var(--t-soft)}
+/* parts list of the kit: the part in focus stays lit, the others dim */
+.part-list .pi{transition:opacity .5s}
+.part-list.cyc .pi{opacity:.4}
+.part-list.cyc .pi.on{opacity:1}
+/* ===== MOTION (fades and wipes only, no bounce) ===== */
+.p .reveal{transform:translateY(34px);filter:blur(6px);transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease)}
+.slide.visible.p .reveal{filter:none}
+.p .hd h2,.p.hero h1{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s var(--ease) .15s,opacity .8s,transform 1.1s var(--ease)}
+.slide.visible.p .hd h2,.slide.visible.p.hero h1{clip-path:inset(0 0 -20% 0)}
+.p.hero h1{letter-spacing:-.04em}
+.slide.visible.p.hero h1{animation:t-track 2.4s var(--ease) both}
+@keyframes t-track{from{letter-spacing:.06em}to{letter-spacing:-.04em}}
+.trio em,.row em{font-style:normal}
+/* thin line that draws under each trio number */
+.trio>div{position:relative}
+.trio>div::after{content:'';position:absolute;left:30%;right:30%;top:-26px;height:2px;background:rgba(255,255,255,.5);transform:scaleX(0);transition:transform 1.2s var(--ease) .6s}
+.slide.visible .trio>div::after{transform:scaleX(1)}
+/* glowing dots on the intensity slide */
+.led{display:inline-block;width:22px;height:22px;margin-right:22px;border-radius:50%;vertical-align:middle;background:var(--c);box-shadow:0 0 0 0 var(--c)}
+.slide.visible .led{animation:t-led 1.5s ease-in-out infinite}
+@keyframes t-led{0%,100%{opacity:.35;box-shadow:0 0 0 0 transparent}50%{opacity:1;box-shadow:0 0 28px 6px var(--c)}}
+/* solution steps light up one after another */
+.seq>div{transition:opacity .5s}
+.slide.visible .seq>div{animation:t-step 6s linear infinite}
+.slide.visible .seq>div:nth-child(2){animation-delay:1.5s}.slide.visible .seq>div:nth-child(3){animation-delay:3s}.slide.visible .seq>div:nth-child(4){animation-delay:4.5s}
+@keyframes t-step{0%,24%{opacity:1}25%,100%{opacity:.38}}
+.seq>div::before{content:'';display:block;height:2px;margin:0 20% 22px;background:var(--t-blue);transform:scaleX(0)}
+.slide.visible .seq>div::before{animation:t-bar 6s linear infinite;animation-delay:inherit}
+.slide.visible .seq>div:nth-child(2)::before{animation-delay:1.5s}.slide.visible .seq>div:nth-child(3)::before{animation-delay:3s}.slide.visible .seq>div:nth-child(4)::before{animation-delay:4.5s}
+@keyframes t-bar{0%{transform:scaleX(0)}22%{transform:scaleX(1)}25%,100%{transform:scaleX(0)}}
+/* data packet travelling the pipeline, and the command coming back */
+.pipe2{position:absolute}
+.pkt{position:absolute;left:125px;top:22px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 18px 4px rgba(255,255,255,.7);opacity:0}
+.slide.visible .pkt{animation:t-pkt 4s var(--ease) infinite 1.2s}
+.pkt.back{background:var(--t-blue);box-shadow:0 0 18px 4px rgba(62,106,225,.8);top:60px}
+.slide.visible .pkt.back{animation:t-pktb 4s var(--ease) infinite 3.2s}
+@keyframes t-pkt{0%{left:125px;opacity:0}8%{opacity:1}45%{left:calc(100% - 140px);opacity:1}52%,100%{left:calc(100% - 140px);opacity:0}}
+@keyframes t-pktb{0%{left:calc(100% - 140px);opacity:0}8%{opacity:1}45%{left:125px;opacity:1}52%,100%{left:125px;opacity:0}}
+/* alert word pulses */
+.ping{position:relative}
+.slide.visible .ping::after{content:'';position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid var(--t-blue);animation:t-ring 2s ease-out infinite 1s;opacity:0}
+@keyframes t-ring{0%{transform:scale(1);opacity:.9}100%{transform:scale(14);opacity:0}}
+@media (prefers-reduced-motion:reduce){.slide.visible .pipe2 i,.slide.visible .led,.slide.visible .seq>div,.slide.visible .seq>div::before,.slide.visible .pkt,.slide.visible .ping::after,.slide.visible.p.hero h1{animation:none}}
+</style>
+</head>
+<body>
+<div class="deck-viewport">
+<main class="deck-stage" id="deckStage">
+    <canvas id="yard" aria-hidden="true"></canvas>
+
+    <!-- ============ 01 HERO ============ -->
+    <section class="slide p hero x" data-block="" data-cam='{"rot":-0.6,"tilt":0.56,"extrude":1,"ox":0,"oy":160,"heat":1,"fleet":1,"beam":1,"grid":0.3,"labels":0,"x":300,"y":185,"zoom":1.7,"dur":3200}'>
+        <div class="hd">
+            <h1 class="reveal d1">InfraMap</h1>
+            <p class="reveal d2">Os veículos que já circulam pelo pátio viram inspetores do pavimento.</p>
+        </div>
+        <div class="cap reveal d4">Grupo Infra · Inteli · Santos Brasil</div>
+    </section>
+
+    <!-- ============ 02 CONTEXTO ============ -->
+    <section class="slide p x" data-block="Contexto" data-cam='{"rot":-0.4,"tilt":0.62,"extrude":1,"ox":0,"oy":40,"heat":0.4,"fleet":1,"beam":0,"grid":0.3,"labels":0,"x":300,"y":200,"zoom":1.6}'>
+        <div class="hd">
+            <h2 class="reveal d1">O maior terminal de contêineres da América do Sul.</h2>
+            <p class="reveal d2">E um pátio que não para.</p>
+        </div>
+        <div class="trio">
+            <div class="reveal d3"><b><em data-count="2.9" data-dec="1">2,9</em><small>mi</small></b><span>TEUs por ano de capacidade</span></div>
+            <div class="reveal d4"><b><em data-count="90">90</em><small>t</small></b><span>por equipamento, empilhadeiras, pórticos e caminhões</span></div>
+            <div class="reveal d5"><b><em data-count="41.5" data-dec="1">41,5</em><small>%</small></b><span>dos contêineres do Porto de Santos no 4T24</span></div>
+        </div>
+        <div class="src reveal d6">Fontes: Santos Brasil, Release de resultados 4T24 (2025). Villarroel, CNN Brasil (2026). TAPI da Santos Brasil.</div>
+    </section>
+
+    <!-- ============ 03 PROBLEMA ============ -->
+    <section class="slide p x" data-block="Problema" data-cam='{"rot":-0.6,"tilt":0.56,"extrude":1,"ox":0,"oy":60,"heat":0,"fleet":0.4,"beam":0,"grid":0.5,"labels":0,"x":300,"y":200,"zoom":2.1}'>
+        <div class="hd">
+            <h2 class="reveal d1">Hoje, o pavimento é mapeado na ronda.</h2>
+            <p class="reveal d2">Quando a equipe chega, a irregularidade já cresceu.</p>
+        </div>
+        <div class="row c3">
+            <div class="reveal d3"><span class="n">01</span><b>Rondas manuais</b><span>e periódicas, feitas in loco</span></div>
+            <div class="reveal d4"><span class="n">02</span><b>Sem critério</b><span>objetivo de criticidade para priorizar</span></div>
+            <div class="reveal d5"><span class="n">03</span><b>Reparo tardio</b><span>do que já se agravou</span></div>
+        </div>
+    </section>
+
+    <!-- ============ 04 SOLUCAO ============ -->
+    <section class="slide p x" data-block="Solução" data-cam='{"rot":-0.6,"tilt":0.56,"extrude":1,"ox":0,"oy":60,"heat":1,"fleet":1,"beam":1,"grid":0.2,"labels":0,"x":300,"y":200,"zoom":2.1,"dur":2600}'>
+        <div class="hd">
+            <h2 class="reveal d1">O pátio inteiro, medido a cada passagem.</h2>
+            <p class="reveal d2">Da ronda periódica à medição contínua. Sem sensor no chão: o kit vai no veículo.</p>
+        </div>
+        <div class="row c4 seq">
+            <div class="reveal d3"><span class="n">01</span><b>Mede</b><span>laser e sensor de movimento</span></div>
+            <div class="reveal d4"><span class="n">02</span><b>Envia</b><span>Wi-Fi e MQTT</span></div>
+            <div class="reveal d5"><span class="n">03</span><b>Prioriza</b><span>criticidade por área de 10 x 10 m</span></div>
+            <div class="reveal d6"><span class="n">04</span><b><i>Avisa</i></b><span>mapa, alerta e pedido de reparo</span></div>
+        </div>
+    </section>
+
+    <!-- ============ 05 DISPOSITIVO (3D bench from Sprint 3) ============ -->
+    <section class="slide p x bench-slide" data-bench="parts" data-block="Dispositivo" data-cam='{"rot":-0.6,"tilt":0.56,"extrude":1,"ox":0,"oy":60,"heat":1,"fleet":1,"beam":0.6,"grid":0.2,"labels":0,"x":140,"y":140,"zoom":4.6}'>
+        <div class="hd">
+            <h2 class="reveal d1">Um kit. Qualquer veículo.</h2>
+        </div>
+        <div class="bench-tags" id="benchTags"></div>
+        <div class="part-list glass reveal d3" id="partList"></div>
+    </section>
+
+    <!-- ============ 06 INTENSIDADE ============ -->
+    <section class="slide p x" data-block="Dispositivo" data-cam='{"rot":-0.3,"tilt":0.75,"extrude":1,"ox":0,"oy":60,"heat":1,"fleet":0.8,"beam":1,"grid":0.4,"labels":0,"x":260,"y":180,"zoom":3.2}'>
+        <div class="hd">
+            <h2 class="reveal d1">A intensidade sai do próprio kit.</h2>
+            <p class="reveal d2">O laser mede a profundidade e o kit classifica cada irregularidade.</p>
+        </div>
+        <div class="trio">
+            <div class="reveal d3"><b style="color:var(--x-baixa)"><i class="led" style="--c:var(--x-baixa)"></i><em data-count="2">2</em><small>cm</small></b><span>baixa</span></div>
+            <div class="reveal d4"><b style="color:var(--x-media)"><i class="led" style="--c:var(--x-media);animation-delay:.5s"></i><em data-count="4">4</em><small>cm</small></b><span>média</span></div>
+            <div class="reveal d5"><b style="color:var(--x-alta)"><i class="led" style="--c:var(--x-alta);animation-delay:1s"></i><em data-count="8">8</em><small>cm</small></b><span>alta</span></div>
+        </div>
+        <div class="src reveal d6">A roda confirma: sem impacto sentido pelo sensor de movimento, a ocorrência fica a verificar.</div>
+    </section>
+
+    <!-- ============ 07 CONECTIVIDADE ============ -->
+    <section class="slide p x" data-block="Conectividade" data-cam='{"rot":-0.6,"tilt":0.56,"extrude":1,"ox":0,"oy":40,"heat":0.8,"fleet":1,"beam":0,"grid":0.2,"labels":0,"x":200,"y":200,"zoom":2.1}'>
+        <div class="hd">
+            <h2 class="reveal d1">Do pátio ao painel.</h2>
+            <p class="reveal d2">Cada kit tem chave própria. Mensagem fora do padrão é recusada.</p>
+        </div>
+        <div class="pipe2 reveal d3"><span class="pkt"></span><span class="pkt back"></span>
+            <div><b>Kit</b><span>ESP32 no veículo</span></div><i></i>
+            <div><b>MQTT</b><span>broker via Wi-Fi</span></div><i></i>
+            <div><b>Node-RED</b><span>ponte e validação</span></div><i></i>
+            <div class="end"><b>InfraMap</b><span>plataforma web</span></div>
+        </div>
+        <div class="back2 reveal d4">E de volta ao kit: pausar e retomar a coleta pelo painel.</div>
+    </section>
+
+    <!-- ============ 08 INTERFACES E NOTIFICACOES ============ -->
+    <section class="slide p x solid" data-block="Interfaces" data-cam='{"rot":-0.6,"tilt":0.56,"extrude":1,"ox":120,"oy":120,"heat":1,"fleet":1,"beam":1,"grid":0.15,"labels":0,"zoom":3.4}'>
+        <div class="hd">
+            <h2 class="reveal d1">Quem decide, vê primeiro.</h2>
+            <p class="reveal d2">Infraestrutura Patrimonial, Operações e TI, cada um com o seu acesso.</p>
+        </div>
+        <div class="split">
+            <img class="shot reveal d2" src="img/tela-mapa.png" alt="Tela Mapa de calor do InfraMap, com a planta fictícia do pátio e a fila de prioridades">
+            <div class="items">
+                <div class="reveal d3"><b>Mapa de calor</b><span>áreas por criticidade e a fila de prioridades</span></div>
+                <div class="reveal d4"><b><i class="ping">Alerta</i></b><span>quando uma área chega à criticidade alta</span></div>
+                <div class="reveal d5"><b>Reparo</b><span>pedido com foto, agenda e histórico até "reparada"</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ 09 VALIDACAO ============ -->
+    <section class="slide p x" data-block="Validação" data-cam='{"rot":-0.6,"tilt":0.56,"extrude":1,"ox":0,"oy":40,"heat":1,"fleet":1,"beam":0.5,"grid":0.2,"labels":0,"x":300,"y":150,"zoom":2.2}'>
+        <div class="hd">
+            <h2 class="reveal d1">Testado com o protótipo conectado.</h2>
+            <p class="reveal d2">Do laser ao dashboard, com vídeo de cada caso.</p>
+        </div>
+        <div class="trio">
+            <div class="reveal d3"><b><em data-count="6">6</em></b><span>casos de teste na bancada</span></div>
+            <div class="reveal d4"><b><em data-count="5">5</em></b><span>passaram por completo</span></div>
+            <div class="reveal d5"><b><em data-count="1">1</em></b><span>em parte: só a sinalização</span></div>
+        </div>
+        <div class="src reveal d6">CT43 a CT48, executados em 03/12/2026 (seção 3.4.4 da documentação)</div>
+    </section>
+
+    <!-- ============ 10 FUTURO ============ -->
+    <section class="slide p x solid" data-block="Próximos passos" data-cam='{"rot":-0.4,"tilt":0.62,"extrude":1,"ox":0,"oy":40,"heat":1,"fleet":1,"beam":1,"grid":0.3,"labels":0,"x":300,"y":200,"zoom":1.7}'>
+        <div class="hd">
+            <h2 class="reveal d1">Da bancada para o pátio.</h2>
+            <p class="reveal d2">O que falta para o InfraMap rodar no Tecon Santos.</p>
+        </div>
+        <div class="cols2">
+            <div>
+                <h3 class="reveal d3">O que melhorar</h3>
+                <p class="reveal d3"><b>Posição real</b><span>hoje a ocorrência sai sem latitude e longitude: entra o GNSS ou a telemetria do veículo</span></p>
+                <p class="reveal d4"><b>Alerta no veículo</b><span>o kit final avisa só pela plataforma</span></p>
+                <p class="reveal d5"><b>Dados persistentes</b><span>na demonstração, contas e perfis criados no painel somem quando o servidor reinicia</span></p>
+            </div>
+            <div>
+                <h3 class="go reveal d3">Próximos passos</h3>
+                <p class="reveal d3"><b>Kit para o pátio</b><span>caixa IP67 e laser com proteção IP65</span></p>
+                <p class="reveal d4"><b>Plataforma completa</b><span>banco de dados, gestão de usuários e relatórios gerenciais</span></p>
+                <p class="reveal d5"><b>Piloto</b><span>em veículos de infraestrutura e RTGs, comparado com a inspeção em campo</span></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ 11 OBRIGADO ============ -->
+    <section class="slide p end x" data-block="Obrigado" data-cam='{"rot":-0.6,"tilt":0.56,"extrude":1,"ox":0,"oy":200,"heat":1,"fleet":1,"beam":1,"grid":0.3,"labels":0,"x":290,"y":190,"zoom":2.0,"dur":2400}'>
+        <div class="hd">
+            <h2 class="reveal d1">Vamos levar o InfraMap ao pátio?</h2>
+            <p class="reveal d2">Obrigado à Santos Brasil, pela parceria com o Inteli.</p>
+        </div>
+        <div class="team">
+            <div class="reveal d2"><img src="img/foto_ana.jpg" alt="Ana Clara Pelegrini"><p>Ana Clara<br>Pelegrini</p></div>
+            <div class="reveal d2"><img src="img/foto_andre.jpg" alt="André Melo"><p>André<br>Melo</p></div>
+            <div class="reveal d3"><img src="img/foto_fernando.jpg" alt="Fernando Ohara"><p>Fernando<br>Ohara</p></div>
+            <div class="reveal d3"><img src="img/foto_gabriel.jpg" alt="Gabriel Marques"><p>Gabriel<br>Marques</p></div>
+            <div class="reveal d4"><img src="img/foto_laura.jpg" alt="Laura Damasceno"><p>Laura<br>Damasceno</p></div>
+            <div class="reveal d4"><img src="img/foto_lucas.jpg" alt="Lucas Margoni"><p>Lucas<br>Margoni</p></div>
+            <div class="reveal d5"><img src="img/foto_luiza.jpg" alt="Luiza Cardoso"><p>Luiza<br>Cardoso</p></div>
+            <div class="reveal d5"><img src="img/foto_miguel.jpg" alt="Miguel Silva"><p>Miguel<br>Silva</p></div>
+        </div>
+        <div class="logos2 reveal d6"><span class="sbw"><img src="img/santos-brasil.png" alt="Santos Brasil"></span><img class="int" src="img/inteli-branco.png" alt="Inteli"></div>
+    </section>
+
+    <!-- ============ CHROME ============ -->
+    <div class="chrome" id="chrome">
+        <div class="bar"><div><b>InfraMap</b> · Sprint Review 5</div><div class="block" id="blockName"></div><div><span id="pageNum"></span><img class="sb-mini" src="img/santos-brasil.png" alt="Santos Brasil"></div></div>
+        <div class="progress" id="progress"></div>
+    </div>
+</main>
+</div>
+<script>
+/* Count-up for the big numbers, run every time a slide becomes visible */
+(function () {
+  const fmt = (v, d) => v.toFixed(d).replace('.', ',');
+  function run(slide) {
+    slide.querySelectorAll('[data-count]').forEach(el => {
+      const to = parseFloat(el.dataset.count), d = +(el.dataset.dec || 0), t0 = performance.now(), dur = 1600;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = fmt(to, d); return; }
+      // timer based, so a throttled frame rate still ends on the right value
+      (function step() {
+        const k = Math.min(1, (performance.now() - t0 - 400) / dur), e = k <= 0 ? 0 : 1 - Math.pow(1 - k, 3);
+        el.textContent = fmt(to * e, d);
+        if (k < 1) setTimeout(step, 16);
+      })();
+    });
+  }
+  document.querySelectorAll('.slide').forEach(sl => {
+    let was = sl.classList.contains('visible');
+    if (was) run(sl);
+    new MutationObserver(() => {
+      const now = sl.classList.contains('visible');
+      if (now && !was) run(sl);
+      was = now;
+    }).observe(sl, { attributes: true, attributeFilter: ['class'] });
+  });
+})();
+</script>
